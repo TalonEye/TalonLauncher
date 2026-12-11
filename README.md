@@ -49,7 +49,8 @@
 | --- | --- |
 | `TalonLauncher.ps1` | The launcher itself (WPF UI in PowerShell) |
 | `TalonLauncher.cmd` | Starts the script in a hidden PowerShell |
-| `TalonLauncher.ico` / `.png` | Icon and logo |
+| `TalonLauncher.ico` / `.png` | App icon (window, taskbar, shortcuts, exe) |
+| `TalonLogo.png` | Logo on the main launcher screen |
 | `settings.template.ini` | Template for LarpCity's settings, used by the settings page |
 | `build\` | Source and script for `TalonLauncher.exe` |
 | `docs\` | Screenshots for this README |

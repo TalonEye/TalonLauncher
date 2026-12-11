@@ -445,7 +445,7 @@ $xaml = [xml]@'
       <!-- ===== Title bar ===== -->
       <Grid x:Name="TitleBar" Height="38" VerticalAlignment="Top" Background="#01000000">
         <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
-          <Image x:Name="TitleIcon" Width="22" Height="22" Margin="0,0,8,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <Image x:Name="TitleIcon" Width="26" Height="26" Margin="0,0,8,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
           <TextBlock Text="TALONLAUNCHER" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="12" Foreground="#FFF4B942" VerticalAlignment="Center"/>
           <TextBlock Text="  &#x2022;  for LarpCity" FontSize="12" Foreground="#77FFFFFF" VerticalAlignment="Center"/>
         </StackPanel>
@@ -661,9 +661,10 @@ function New-TalonIcon {
     $bmp.Render($dv)
     $bmp
 }
-# The app's eye icon: TalonLauncher.png beside this script. The drawn talon icon stands in if it is missing.
-function Get-TalonImage {
-    $file = Join-Path $root 'TalonLauncher.png'
+# The app's icon: TalonLauncher.png beside this script. The main screen's logo keeps the eye, TalonLogo.png.
+# The drawn talon icon stands in for either if it is missing.
+function Get-TalonImage($name) {
+    $file = Join-Path $root $name
     if (-not (Test-Path $file)) { return $null }
     try {
         $img = New-Object Windows.Media.Imaging.BitmapImage
@@ -675,16 +676,14 @@ function Get-TalonImage {
         $img
     } catch { $null }
 }
-$talonImage = Get-TalonImage
-if ($talonImage) {
-    $win.Icon = $talonImage
-    $ui.TitleIcon.Source = $talonImage
-    $ui.LogoIcon.Source = $talonImage
-} else {
-    $win.Icon = New-TalonIcon
-    $ui.TitleIcon.Source = $win.Icon
-    $ui.LogoIcon.Source = $win.Icon
-}
+$drawnIcon = $null
+$talonImage = Get-TalonImage 'TalonLauncher.png'
+if (-not $talonImage) { $drawnIcon = New-TalonIcon; $talonImage = $drawnIcon }
+$win.Icon = $talonImage
+$ui.TitleIcon.Source = $talonImage
+$logoImage = Get-TalonImage 'TalonLogo.png'
+if (-not $logoImage) { if (-not $drawnIcon) { $drawnIcon = New-TalonIcon }; $logoImage = $drawnIcon }
+$ui.LogoIcon.Source = $logoImage
 # The window and taskbar icon from TalonLauncher.ico, whose several sizes stay sharp at taskbar size.
 $icoFile = Join-Path $root 'TalonLauncher.ico'
 if (Test-Path $icoFile) {

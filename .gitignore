@@ -1,0 +1,10 @@
+# LarpCity itself: the launcher downloads and installs it into .\Larp (saves, profiles and caches live there too)
+/Larp/
+/downloads/
+
+# Per-user settings and logs: the launcher creates these on first run
+/TalonLauncher.ini
+/TalonLauncher.log
+
+# Build output: rebuild with build\build-exe.ps1 (attach the exe to a GitHub Release instead)
+/TalonLauncher.exe

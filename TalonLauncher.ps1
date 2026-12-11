@@ -43,15 +43,28 @@ $xaml = [xml]@'
         FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
   <Window.Resources>
     <LinearGradientBrush x:Key="GoldBrush" StartPoint="0,0" EndPoint="0,1">
-      <GradientStop Color="#FFFFE08A" Offset="0"/>
-      <GradientStop Color="#FFF4B942" Offset="0.45"/>
-      <GradientStop Color="#FFE0761A" Offset="1"/>
+      <GradientStop Color="#FFFFD98A" Offset="0"/>
+      <GradientStop Color="#FFF2A33F" Offset="0.45"/>
+      <GradientStop Color="#FFD9701C" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Blood red, like the letters on the icon -->
+    <LinearGradientBrush x:Key="RedBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#FFF2503F" Offset="0"/>
+      <GradientStop Color="#FFE5232A" Offset="0.45"/>
+      <GradientStop Color="#FFA3121A" Offset="1"/>
+    </LinearGradientBrush>
+    <!-- Bone, like the icon's claws -->
+    <LinearGradientBrush x:Key="ClawBrush" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#FFFFFFFF" Offset="0"/>
+      <GradientStop Color="#FFF6EEDD" Offset="0.5"/>
+      <GradientStop Color="#FFD9C4A6" Offset="1"/>
     </LinearGradientBrush>
 
     <Style x:Key="Label" TargetType="TextBlock">
       <Setter Property="FontFamily" Value="Bahnschrift SemiBold, Segoe UI"/>
       <Setter Property="FontSize" Value="11"/>
-      <Setter Property="Foreground" Value="#FFF4B942"/>
+      <Setter Property="Foreground" Value="#FFF2A33F"/>
       <Setter Property="Margin" Value="0,0,0,6"/>
     </Style>
 
@@ -81,9 +94,9 @@ $xaml = [xml]@'
     </Style>
 
     <Style x:Key="Ghost" TargetType="Button">
-      <Setter Property="Foreground" Value="#FFF4B942"/>
-      <Setter Property="Background" Value="#14F4B942"/>
-      <Setter Property="BorderBrush" Value="#66F4B942"/>
+      <Setter Property="Foreground" Value="#FFF2A33F"/>
+      <Setter Property="Background" Value="#14F2A33F"/>
+      <Setter Property="BorderBrush" Value="#66F2A33F"/>
       <Setter Property="FontFamily" Value="Bahnschrift SemiBold, Segoe UI"/>
       <Setter Property="FontSize" Value="12"/>
       <Setter Property="Padding" Value="14,0"/>
@@ -99,7 +112,7 @@ $xaml = [xml]@'
         </Setter.Value>
       </Setter>
       <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#33F4B942"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#33F2A33F"/></Trigger>
         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
       </Style.Triggers>
     </Style>
@@ -117,23 +130,23 @@ $xaml = [xml]@'
         </Setter.Value>
       </Setter>
       <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FFF4B942"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FFF2A33F"/></Trigger>
         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
       </Style.Triggers>
     </Style>
 
     <Style x:Key="Play" TargetType="Button">
-      <Setter Property="Foreground" Value="#FF1A0E00"/>
+      <Setter Property="Foreground" Value="#FFF6EEDD"/>
       <Setter Property="FontFamily" Value="Impact, Arial Black"/>
       <Setter Property="FontSize" Value="34"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
       <Setter Property="RenderTransform"><Setter.Value><ScaleTransform/></Setter.Value></Setter>
-      <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#FFFF8A1F" BlurRadius="20" ShadowDepth="0" Opacity="0.55"/></Setter.Value></Setter>
+      <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#FFE5232A" BlurRadius="20" ShadowDepth="0" Opacity="0.6"/></Setter.Value></Setter>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border CornerRadius="10" BorderThickness="2" BorderBrush="#FFFFE7A6" Background="{StaticResource GoldBrush}">
+            <Border CornerRadius="10" BorderThickness="2" BorderBrush="#FFF7B955" Background="{StaticResource RedBrush}">
               <Grid>
                 <Border CornerRadius="8,8,30,30" Height="22" VerticalAlignment="Top" Margin="4,3,4,0" Background="#40FFFFFF"/>
                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -144,7 +157,7 @@ $xaml = [xml]@'
       </Setter>
       <Style.Triggers>
         <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#FFFFB347" BlurRadius="36" ShadowDepth="0" Opacity="0.95"/></Setter.Value></Setter>
+          <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#FFFF3B2F" BlurRadius="36" ShadowDepth="0" Opacity="0.95"/></Setter.Value></Setter>
         </Trigger>
         <Trigger Property="IsPressed" Value="True">
           <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.98" ScaleY="0.96"/></Setter.Value></Setter>
@@ -154,7 +167,7 @@ $xaml = [xml]@'
     </Style>
 
     <Style x:Key="Mode" TargetType="RadioButton">
-      <Setter Property="Foreground" Value="#FFF4B942"/>
+      <Setter Property="Foreground" Value="#FFF2A33F"/>
       <Setter Property="FontFamily" Value="Bahnschrift SemiBold, Segoe UI"/>
       <Setter Property="FontSize" Value="15"/>
       <Setter Property="Cursor" Value="Hand"/>
@@ -162,15 +175,15 @@ $xaml = [xml]@'
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="b" CornerRadius="6" BorderThickness="1" BorderBrush="#55F4B942" Background="#14F4B942" Padding="0,9" Margin="3,0">
+            <Border x:Name="b" CornerRadius="6" BorderThickness="1" BorderBrush="#55F2A33F" Background="#14F2A33F" Padding="0,9" Margin="3,0">
               <ContentPresenter HorizontalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2EF4B942"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2EF2A33F"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="b" Property="Background" Value="{StaticResource GoldBrush}"/>
-                <Setter TargetName="b" Property="BorderBrush" Value="#FFFFE7A6"/>
-                <Setter Property="Foreground" Value="#FF1A0E00"/>
+                <Setter TargetName="b" Property="Background" Value="{StaticResource RedBrush}"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#FFF7B955"/>
+                <Setter Property="Foreground" Value="#FFF6EEDD"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
             </ControlTemplate.Triggers>
@@ -187,14 +200,14 @@ $xaml = [xml]@'
         <Setter.Value>
           <ControlTemplate TargetType="CheckBox">
             <StackPanel Orientation="Horizontal" Background="Transparent">
-              <Border x:Name="box" Width="18" Height="18" CornerRadius="4" BorderThickness="1.5" BorderBrush="#AAF4B942" Background="#11F4B942">
-                <Path x:Name="tick" Data="M 3,8.5 L 6.5,12 L 13,4.5" Stroke="#FF1A0E00" StrokeThickness="2.2" Visibility="Collapsed"/>
+              <Border x:Name="box" Width="18" Height="18" CornerRadius="4" BorderThickness="1.5" BorderBrush="#AAF2A33F" Background="#11F2A33F">
+                <Path x:Name="tick" Data="M 3,8.5 L 6.5,12 L 13,4.5" Stroke="#FFF6EEDD" StrokeThickness="2.2" Visibility="Collapsed"/>
               </Border>
               <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
             <ControlTemplate.Triggers>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="box" Property="Background" Value="#FFF4B942"/>
+                <Setter TargetName="box" Property="Background" Value="#FFE5232A"/>
                 <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
               </Trigger>
             </ControlTemplate.Triggers>
@@ -212,9 +225,9 @@ $xaml = [xml]@'
               <Border x:Name="PART_Indicator" CornerRadius="3" HorizontalAlignment="Left">
                 <Border.Background>
                   <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#FFFF2E88" Offset="0"/>
-                    <GradientStop Color="#FFFF8A1F" Offset="0.6"/>
-                    <GradientStop Color="#FFFFD66B" Offset="1"/>
+                    <GradientStop Color="#FFA3121A" Offset="0"/>
+                    <GradientStop Color="#FFE5232A" Offset="0.6"/>
+                    <GradientStop Color="#FFF2A33F" Offset="1"/>
                   </LinearGradientBrush>
                 </Border.Background>
               </Border>
@@ -236,7 +249,7 @@ $xaml = [xml]@'
               <Track.Thumb>
                 <Thumb>
                   <Thumb.Template>
-                    <ControlTemplate TargetType="Thumb"><Border CornerRadius="4" Background="#55F4B942" Margin="1,0"/></ControlTemplate>
+                    <ControlTemplate TargetType="Thumb"><Border CornerRadius="4" Background="#55F2A33F" Margin="1,0"/></ControlTemplate>
                   </Thumb.Template>
                 </Thumb>
               </Track.Thumb>
@@ -254,8 +267,8 @@ $xaml = [xml]@'
           <ControlTemplate TargetType="ComboBoxItem">
             <Border x:Name="b" Padding="10,6" Background="Transparent"><ContentPresenter/></Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="#33F4B942"/></Trigger>
-              <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#FFF4B942"/></Trigger>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="#33F2A33F"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#FFF2A33F"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -276,18 +289,18 @@ $xaml = [xml]@'
                             IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                 <ToggleButton.Template>
                   <ControlTemplate TargetType="ToggleButton">
-                    <Border x:Name="bd" CornerRadius="6" Background="#14FFFFFF" BorderBrush="#40F4B942" BorderThickness="1">
-                      <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0" Data="M 0,0 L 4,4 L 8,0" Stroke="#FFF4B942" StrokeThickness="1.6"/>
+                    <Border x:Name="bd" CornerRadius="6" Background="#14FFFFFF" BorderBrush="#40F2A33F" BorderThickness="1">
+                      <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0" Data="M 0,0 L 4,4 L 8,0" Stroke="#FFF2A33F" StrokeThickness="1.6"/>
                     </Border>
                     <ControlTemplate.Triggers>
-                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#FFF4B942"/></Trigger>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#FFF2A33F"/></Trigger>
                     </ControlTemplate.Triggers>
                   </ControlTemplate>
                 </ToggleButton.Template>
               </ToggleButton>
               <ContentPresenter IsHitTestVisible="False" Margin="11,0,28,0" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}"/>
               <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
-                <Border Background="#FF170F24" BorderBrush="#77F4B942" BorderThickness="1" CornerRadius="6" Margin="0,3,0,0" Padding="0,4"
+                <Border Background="#FF1D0C0C" BorderBrush="#77F2A33F" BorderThickness="1" CornerRadius="6" Margin="0,3,0,0" Padding="0,4"
                         MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="300">
                   <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
                 </Border>
@@ -300,18 +313,18 @@ $xaml = [xml]@'
 
     <Style x:Key="DarkText" TargetType="TextBox">
       <Setter Property="Foreground" Value="White"/>
-      <Setter Property="CaretBrush" Value="#FFF4B942"/>
-      <Setter Property="SelectionBrush" Value="#FFF4B942"/>
+      <Setter Property="CaretBrush" Value="#FFF2A33F"/>
+      <Setter Property="SelectionBrush" Value="#FFF2A33F"/>
       <Setter Property="FontSize" Value="12.5"/>
       <Setter Property="Height" Value="32"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="TextBox">
-            <Border x:Name="bd" CornerRadius="6" Background="#14FFFFFF" BorderBrush="#40F4B942" BorderThickness="1">
+            <Border x:Name="bd" CornerRadius="6" Background="#14FFFFFF" BorderBrush="#40F2A33F" BorderThickness="1">
               <ScrollViewer x:Name="PART_ContentHost" Margin="9,0" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#FFF4B942"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#FFF2A33F"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -331,11 +344,11 @@ $xaml = [xml]@'
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#14F4B942"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#14F2A33F"/></Trigger>
               <Trigger Property="IsSelected" Value="True">
-                <Setter TargetName="b" Property="Background" Value="#26F4B942"/>
-                <Setter TargetName="b" Property="BorderBrush" Value="#FFF4B942"/>
-                <Setter Property="Foreground" Value="#FFF4B942"/>
+                <Setter TargetName="b" Property="Background" Value="#26F2A33F"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#FFF2A33F"/>
+                <Setter Property="Foreground" Value="#FFF2A33F"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -347,7 +360,7 @@ $xaml = [xml]@'
     <Geometry x:Key="Talons">M 0,0 L 13,0 C 27,14 30,36 22,60 C 22,40 15,18 0,0 Z M 22,-6 L 35,-6 C 50,10 53,36 44,64 C 44,42 37,16 22,-6 Z M 44,0 L 57,0 C 71,14 74,36 66,60 C 66,40 59,18 44,0 Z</Geometry>
   </Window.Resources>
 
-  <Border CornerRadius="14" Background="#FF0B0612" BorderBrush="#77F4B942" BorderThickness="1">
+  <Border CornerRadius="14" Background="#FF0E0707" BorderBrush="#77F2A33F" BorderThickness="1">
     <Grid>
       <Grid.Clip><RectangleGeometry Rect="0,0,958,598" RadiusX="13" RadiusY="13"/></Grid.Clip>
 
@@ -356,11 +369,11 @@ $xaml = [xml]@'
         <Rectangle Width="960" Height="600">
           <Rectangle.Fill>
             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-              <GradientStop Color="#FF0E0518" Offset="0"/>
-              <GradientStop Color="#FF2E0B4A" Offset="0.30"/>
-              <GradientStop Color="#FF8E1E6C" Offset="0.56"/>
-              <GradientStop Color="#FFF0513F" Offset="0.76"/>
-              <GradientStop Color="#FFFFA85A" Offset="0.90"/>
+              <GradientStop Color="#FF120606" Offset="0"/>
+              <GradientStop Color="#FF3D0A0E" Offset="0.30"/>
+              <GradientStop Color="#FF8C1418" Offset="0.56"/>
+              <GradientStop Color="#FFE5362B" Offset="0.76"/>
+              <GradientStop Color="#FFF2A33F" Offset="0.90"/>
             </LinearGradientBrush>
           </Rectangle.Fill>
         </Rectangle>
@@ -370,8 +383,8 @@ $xaml = [xml]@'
         <Ellipse x:Name="Glow" Canvas.Left="520" Canvas.Top="160" Width="440" Height="440" Opacity="0.6">
           <Ellipse.Fill>
             <RadialGradientBrush>
-              <GradientStop Color="#99FF9A4A" Offset="0"/>
-              <GradientStop Color="#00FF2E88" Offset="1"/>
+              <GradientStop Color="#99F5763A" Offset="0"/>
+              <GradientStop Color="#00E5232A" Offset="1"/>
             </RadialGradientBrush>
           </Ellipse.Fill>
           <Ellipse.Triggers>
@@ -387,9 +400,9 @@ $xaml = [xml]@'
         <Ellipse Canvas.Left="600" Canvas.Top="240" Width="280" Height="280">
           <Ellipse.Fill>
             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-              <GradientStop Color="#FFFFF0A0" Offset="0"/>
-              <GradientStop Color="#FFFFB347" Offset="0.45"/>
-              <GradientStop Color="#FFFF2E88" Offset="1"/>
+              <GradientStop Color="#FFF6EEDD" Offset="0"/>
+              <GradientStop Color="#FFF2A33F" Offset="0.45"/>
+              <GradientStop Color="#FFE5232A" Offset="1"/>
             </LinearGradientBrush>
           </Ellipse.Fill>
           <Ellipse.OpacityMask>
@@ -409,23 +422,23 @@ $xaml = [xml]@'
         <!-- talon slashes through the sun -->
         <Canvas Canvas.Left="596" Canvas.Top="250">
           <Canvas.RenderTransform><RotateTransform Angle="-34"/></Canvas.RenderTransform>
-          <Canvas.Effect><DropShadowEffect Color="#FFFFC04D" BlurRadius="18" ShadowDepth="0" Opacity="0.9"/></Canvas.Effect>
-          <Path Canvas.Left="0"   Canvas.Top="30" Fill="{StaticResource GoldBrush}" Data="M 0,0 C 46,120 52,250 26,380 C 70,250 62,120 0,0 Z"/>
-          <Path Canvas.Left="62"  Canvas.Top="0"  Fill="{StaticResource GoldBrush}" Data="M 0,0 C 46,130 54,270 28,410 C 72,270 64,130 0,0 Z"/>
-          <Path Canvas.Left="124" Canvas.Top="30" Fill="{StaticResource GoldBrush}" Data="M 0,0 C 46,120 52,250 26,380 C 70,250 62,120 0,0 Z"/>
+          <Canvas.Effect><DropShadowEffect Color="#FFE5232A" BlurRadius="18" ShadowDepth="0" Opacity="0.9"/></Canvas.Effect>
+          <Path Canvas.Left="0"   Canvas.Top="30" Fill="{StaticResource ClawBrush}" Data="M 0,0 C 46,120 52,250 26,380 C 70,250 62,120 0,0 Z"/>
+          <Path Canvas.Left="62"  Canvas.Top="0"  Fill="{StaticResource ClawBrush}" Data="M 0,0 C 46,130 54,270 28,410 C 72,270 64,130 0,0 Z"/>
+          <Path Canvas.Left="124" Canvas.Top="30" Fill="{StaticResource ClawBrush}" Data="M 0,0 C 46,120 52,250 26,380 C 70,250 62,120 0,0 Z"/>
         </Canvas>
         <!-- skyline -->
-        <Polygon Fill="#FF0A0512" Points="0,600 0,528 50,528 50,500 96,500 96,522 150,522 150,486 190,486 190,470 214,470 214,512 262,512 262,492 310,492 310,520 350,520 350,488 380,488 380,505 410,505 410,470 440,470 440,488 470,488 470,430 498,430 498,412 516,412 516,430 534,430 534,492 568,492 568,456 596,456 596,505 622,505 622,388 636,376 650,388 650,505 676,505 676,466 712,466 712,428 740,428 740,505 766,505 766,446 800,446 800,480 826,480 826,404 844,394 862,404 862,496 896,496 896,462 922,462 922,360 934,334 946,360 946,486 960,486 960,600"/>
+        <Polygon Fill="#FF0C0505" Points="0,600 0,528 50,528 50,500 96,500 96,522 150,522 150,486 190,486 190,470 214,470 214,512 262,512 262,492 310,492 310,520 350,520 350,488 380,488 380,505 410,505 410,470 440,470 440,488 470,488 470,430 498,430 498,412 516,412 516,430 534,430 534,492 568,492 568,456 596,456 596,505 622,505 622,388 636,376 650,388 650,505 676,505 676,466 712,466 712,428 740,428 740,505 766,505 766,446 800,446 800,480 826,480 826,404 844,394 862,404 862,496 896,496 896,462 922,462 922,360 934,334 946,360 946,486 960,486 960,600"/>
         <Path Fill="#FFFFC46B" Opacity="0.55" Data="M 504,420 h3 v4 h-3 Z M 504,432 h3 v4 h-3 Z M 628,400 h3 v4 h-3 Z M 640,420 h3 v4 h-3 Z M 628,444 h3 v4 h-3 Z M 832,416 h3 v4 h-3 Z M 850,432 h3 v4 h-3 Z M 832,456 h3 v4 h-3 Z M 928,372 h3 v4 h-3 Z M 936,396 h3 v4 h-3 Z M 928,420 h3 v4 h-3 Z M 720,440 h3 v4 h-3 Z M 448,480 h3 v4 h-3 Z"/>
         <!-- palms -->
-        <Path Fill="#FF0A0512" Data="M 548,600 C 544,540 552,480 566,420 L 572,422 C 559,480 553,540 557,600 Z
+        <Path Fill="#FF0C0505" Data="M 548,600 C 544,540 552,480 566,420 L 572,422 C 559,480 553,540 557,600 Z
               M 569,418 C 540,396 506,398 484,418 C 512,408 540,410 569,426 Z
               M 569,418 C 594,392 628,390 652,406 C 624,402 598,408 571,428 Z
               M 569,418 C 560,390 540,372 514,368 C 540,382 556,398 567,424 Z
               M 569,418 C 584,388 606,372 632,370 C 608,384 588,400 572,424 Z
               M 569,418 C 548,420 528,440 520,466 C 536,444 552,432 570,426 Z
               M 569,418 C 590,422 608,442 614,468 C 600,446 586,434 569,428 Z"/>
-        <Path Fill="#FF0A0512" Data="M 900,600 C 898,555 904,512 914,470 L 919,471 C 910,512 905,555 907,600 Z
+        <Path Fill="#FF0C0505" Data="M 900,600 C 898,555 904,512 914,470 L 919,471 C 910,512 905,555 907,600 Z
               M 916,468 C 894,452 868,453 852,468 C 874,460 894,462 916,474 Z
               M 916,468 C 936,450 960,450 976,462 C 954,458 936,462 918,476 Z
               M 916,468 C 910,446 894,434 874,431 C 894,442 906,454 914,474 Z
@@ -434,9 +447,9 @@ $xaml = [xml]@'
         <Rectangle Width="960" Height="600">
           <Rectangle.Fill>
             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-              <GradientStop Color="#E60B0612" Offset="0"/>
-              <GradientStop Color="#990B0612" Offset="0.42"/>
-              <GradientStop Color="#000B0612" Offset="0.62"/>
+              <GradientStop Color="#E60E0707" Offset="0"/>
+              <GradientStop Color="#990E0707" Offset="0.42"/>
+              <GradientStop Color="#000E0707" Offset="0.62"/>
             </LinearGradientBrush>
           </Rectangle.Fill>
         </Rectangle>
@@ -446,7 +459,7 @@ $xaml = [xml]@'
       <Grid x:Name="TitleBar" Height="38" VerticalAlignment="Top" Background="#01000000">
         <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
           <Image x:Name="TitleIcon" Width="26" Height="26" Margin="0,0,8,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
-          <TextBlock Text="TALONLAUNCHER" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="12" Foreground="#FFF4B942" VerticalAlignment="Center"/>
+          <TextBlock Text="TALONLAUNCHER" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="12" Foreground="#FFF2A33F" VerticalAlignment="Center"/>
           <TextBlock Text="  &#x2022;  for LarpCity" FontSize="12" Foreground="#77FFFFFF" VerticalAlignment="Center"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -469,13 +482,13 @@ $xaml = [xml]@'
         </StackPanel>
         <TextBlock Text="L  A  U  N  C  H  E  R" HorizontalAlignment="Right" Margin="0,-14,6,0"
                    FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="21" Foreground="White">
-          <TextBlock.Effect><DropShadowEffect Color="#FFFF2E88" BlurRadius="14" ShadowDepth="0" Opacity="0.9"/></TextBlock.Effect>
+          <TextBlock.Effect><DropShadowEffect Color="#FFE5232A" BlurRadius="14" ShadowDepth="0" Opacity="0.9"/></TextBlock.Effect>
         </TextBlock>
       </StackPanel>
 
       <!-- ===== Control panel (left) ===== -->
       <Border x:Name="MainPanel" Width="420" HorizontalAlignment="Left" Margin="26,52,0,24" CornerRadius="12"
-              Background="#D90D0816" BorderBrush="#44F4B942" BorderThickness="1" Padding="24,20,24,18">
+              Background="#D9110808" BorderBrush="#44F2A33F" BorderThickness="1" Padding="24,20,24,18">
         <DockPanel LastChildFill="False">
           <!-- version card -->
           <Grid DockPanel.Dock="Top">
@@ -488,7 +501,7 @@ $xaml = [xml]@'
               <TextBlock x:Name="PillText" Text="CHECKING" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="11" Foreground="White"/>
             </Border>
           </Grid>
-          <Rectangle DockPanel.Dock="Top" Height="1" Fill="#33F4B942" Margin="0,16,0,16"/>
+          <Rectangle DockPanel.Dock="Top" Height="1" Fill="#33F2A33F" Margin="0,16,0,16"/>
 
           <!-- game files -->
           <TextBlock DockPanel.Dock="Top" Text="GAME FILES" Style="{StaticResource Label}"/>
@@ -496,7 +509,7 @@ $xaml = [xml]@'
             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <Border CornerRadius="6" Background="#0AFFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" Padding="10,0" Height="36" Margin="0,0,8,0">
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Ellipse x:Name="GameDot" Width="8" Height="8" Fill="#FFFF2E88" Margin="0,0,9,0"/>
+                <Ellipse x:Name="GameDot" Width="8" Height="8" Fill="#FFE5232A" Margin="0,0,9,0"/>
                 <TextBlock x:Name="GameDirText" Text="..." Foreground="#DDFFFFFF" FontSize="12" TextTrimming="CharacterEllipsis" MaxWidth="250"/>
               </StackPanel>
             </Border>
@@ -542,7 +555,7 @@ $xaml = [xml]@'
       </Border>
 
       <!-- ===== Settings page ===== -->
-      <Grid x:Name="SettingsPage" Margin="0,38,0,0" Visibility="Collapsed" Background="#F40B0612">
+      <Grid x:Name="SettingsPage" Margin="0,38,0,0" Visibility="Collapsed" Background="#F40E0707">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto"/>
           <RowDefinition Height="Auto"/>
@@ -562,7 +575,7 @@ $xaml = [xml]@'
           <StackPanel x:Name="PresetPanel" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
               <TextBlock Text="QUALITY PRESET" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-              <TextBlock x:Name="PresetState" Text="CUSTOM" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="11" Foreground="#FFFF2E88" VerticalAlignment="Center" Margin="0,0,0,6"/>
+              <TextBlock x:Name="PresetState" Text="CUSTOM" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="11" Foreground="#FFE5232A" VerticalAlignment="Center" Margin="0,0,0,6"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
               <RadioButton x:Name="PresetDefault" Style="{StaticResource Mode}" GroupName="preset" Width="98">
@@ -585,7 +598,7 @@ $xaml = [xml]@'
         </DockPanel>
 
         <!-- launcher tools: usable before LarpCity is installed -->
-        <Border Grid.Row="1" Margin="28,14,28,0" CornerRadius="10" Background="#C00F0A19" BorderBrush="#33F4B942" BorderThickness="1" Padding="16,10">
+        <Border Grid.Row="1" Margin="28,14,28,0" CornerRadius="10" Background="#C0140A0A" BorderBrush="#33F2A33F" BorderThickness="1" Padding="16,10">
           <DockPanel>
             <TextBlock Text="LAUNCHER" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,16,0"/>
             <Button x:Name="ImportLink" Style="{StaticResource Ghost}" Content="IMPORT SAVES" Height="32" Margin="0,0,8,0" ToolTip="Copy saves (and optionally the shader cache) from an older Larp folder"/>
@@ -597,9 +610,9 @@ $xaml = [xml]@'
         </Border>
 
         <!-- shown in place of the settings until LarpCity is installed -->
-        <Border x:Name="SettingsEmpty" Grid.Row="2" Margin="28,14,28,0" CornerRadius="10" Background="#C00F0A19" BorderBrush="#33F4B942" BorderThickness="1" Visibility="Collapsed">
+        <Border x:Name="SettingsEmpty" Grid.Row="2" Margin="28,14,28,0" CornerRadius="10" Background="#C0140A0A" BorderBrush="#33F2A33F" BorderThickness="1" Visibility="Collapsed">
           <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBlock Text="LARPCITY IS NOT INSTALLED YET" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="16" Foreground="#FFF4B942" HorizontalAlignment="Center"/>
+            <TextBlock Text="LARPCITY IS NOT INSTALLED YET" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="16" Foreground="#FFF2A33F" HorizontalAlignment="Center"/>
             <TextBlock Text="Its settings appear here once it is installed: go back and press INSTALL &amp; PLAY." FontSize="12.5" Foreground="#99FFFFFF" Margin="0,6,0,0" HorizontalAlignment="Center"/>
           </StackPanel>
         </Border>
@@ -615,7 +628,7 @@ $xaml = [xml]@'
             <ListBox x:Name="NavList" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource NavItem}"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
           </DockPanel>
-          <Border Grid.Column="1" CornerRadius="10" Background="#C00F0A19" BorderBrush="#33F4B942" BorderThickness="1" Padding="20,4,8,4">
+          <Border Grid.Column="1" CornerRadius="10" Background="#C0140A0A" BorderBrush="#33F2A33F" BorderThickness="1" Padding="20,4,8,4">
             <ScrollViewer x:Name="RowsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,10,0">
               <StackPanel x:Name="RowsPanel"/>
             </ScrollViewer>
@@ -629,7 +642,7 @@ $xaml = [xml]@'
             <Button x:Name="SettingsSave" Style="{StaticResource Play}" Content="SAVE" FontSize="22" Height="42" Width="150"/>
           </StackPanel>
           <StackPanel VerticalAlignment="Center">
-            <TextBlock x:Name="DirtyText" Text="" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="12.5" Foreground="#FFF4B942"/>
+            <TextBlock x:Name="DirtyText" Text="" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="12.5" Foreground="#FFF2A33F"/>
             <TextBlock x:Name="SettingsNote" Text="Saved settings apply the next time you press PLAY. In game, F10 opens Larp's own menu." FontSize="11" Foreground="#77FFFFFF" Margin="0,2,0,0"/>
           </StackPanel>
         </DockPanel>
@@ -803,7 +816,7 @@ function Update-View {
         default    { "Latest on GitHub: $($state.Release.tag_name)" }
     }
     $upd = Test-UpdateReady
-    $pill = if (-not $inst) { 'NOT INSTALLED', '#FFFF2E88', 'White' }
+    $pill = if (-not $inst) { 'NOT INSTALLED', '#FFE5232A', 'White' }
         elseif ($upd) { 'UPDATE READY', '#FFFF8A1F', '#FF1A0E00' }
         elseif ($state.Check -eq 'checking') { 'CHECKING', '#33FFFFFF', 'White' }
         elseif ($state.Check -eq 'offline') { 'OFFLINE', '#33FFFFFF', 'White' }
@@ -814,7 +827,7 @@ function Update-View {
     if (-not $script:game) { $ui.PlayBtn.Content = if ($inst) { 'PLAY' } else { 'INSTALL & PLAY' } }
     $gd = Get-GameDir
     $ui.GameDirText.Text = if ($gd) { $gd } else { 'Not connected: pick your game folder' }
-    $ui.GameDot.Fill = Get-Brush $(if ($gd) { '#FF2BD47A' } else { '#FFFF2E88' })
+    $ui.GameDot.Fill = Get-Brush $(if ($gd) { '#FF2BD47A' } else { '#FFE5232A' })
     $ui.GameDirText.ToolTip = $gd
 }
 
@@ -1459,7 +1472,7 @@ function Update-PresetState {
     }
     foreach ($p in $PresetNames) { $ui["Preset$p"].IsChecked = ($p -eq $match) }
     $ui.PresetState.Text = if ($match) { $match.ToUpper() } else { 'CUSTOM' }
-    $ui.PresetState.Foreground = Get-Brush $(if ($match) { '#FF2BD47A' } else { '#FFFF2E88' })
+    $ui.PresetState.Foreground = Get-Brush $(if ($match) { '#FF2BD47A' } else { '#FFE5232A' })
 }
 
 function Update-Dirty {
@@ -1484,7 +1497,7 @@ $onTextChanged = {
 function Set-EditValue($id, $v) {
     $script:editVals[$id] = $v
     $lbl = $script:rowLabels[$id]
-    if ($lbl) { $lbl.Foreground = Get-Brush $(if ($v -ne $script:savedVals[$id]) { '#FFF4B942' } else { 'White' }) }
+    if ($lbl) { $lbl.Foreground = Get-Brush $(if ($v -ne $script:savedVals[$id]) { '#FFF2A33F' } else { 'White' }) }
     Update-PresetState
     [void](Update-Dirty)
 }
@@ -1503,10 +1516,10 @@ function New-Row($s) {
     $head = New-Object Windows.Controls.StackPanel -Property @{ Orientation = 'Horizontal' }
     $cur = $script:editVals[$s.Id]
     $lbl = New-Object Windows.Controls.TextBlock -Property @{ Text = $s.Label; FontSize = 13.5; FontFamily = 'Bahnschrift SemiBold, Segoe UI'
-        Foreground = (Get-Brush $(if ($cur -ne $script:savedVals[$s.Id]) { '#FFF4B942' } else { 'White' })) }
+        Foreground = (Get-Brush $(if ($cur -ne $script:savedVals[$s.Id]) { '#FFF2A33F' } else { 'White' })) }
     $script:rowLabels[$s.Id] = $lbl
     [void]$head.Children.Add($lbl)
-    if ($s.Restart) { [void]$head.Children.Add((New-Badge 'NEXT START' '#665A3FBF')) }
+    if ($s.Restart) { [void]$head.Children.Add((New-Badge 'NEXT START' '#99A3121A')) }
     if ($s.Untested) { [void]$head.Children.Add((New-Badge 'UNTESTED' '#55FF8A1F')) }
     [void]$left.Children.Add($head)
     if ($s.Desc) {
@@ -1543,7 +1556,7 @@ function Show-Rows($list, [switch]$Grouped) {
     $lastCat = $null
     foreach ($s in $list) {
         if ($Grouped -and $s.Category -ne $lastCat) {
-            [void]$ui.RowsPanel.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $s.Category.ToUpper(); FontFamily = 'Bahnschrift SemiBold'; FontSize = 11; Foreground = (Get-Brush '#FFF4B942'); Margin = '0,16,0,0' }))
+            [void]$ui.RowsPanel.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $s.Category.ToUpper(); FontFamily = 'Bahnschrift SemiBold'; FontSize = 11; Foreground = (Get-Brush '#FFF2A33F'); Margin = '0,16,0,0' }))
             $lastCat = $s.Category
         }
         [void]$ui.RowsPanel.Children.Add((New-Row $s))

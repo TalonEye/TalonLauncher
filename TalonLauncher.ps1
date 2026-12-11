@@ -25,6 +25,7 @@ trap {
 }
 
 $Repo   = 'larpcity/larp'
+$LauncherRepo = 'TalonEye/TalonLauncher'
 $GameExe = 'game_scarlett_master.exe'
 $root    = $PSScriptRoot
 $larp    = Join-Path $root 'Larp'
@@ -531,11 +532,8 @@ $xaml = [xml]@'
 
           <!-- bottom: links, status, play -->
           <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
-            <Button x:Name="ImportLink" Style="{StaticResource Link}" Content="Import saves"/>
-            <Button x:Name="FolderLink" Style="{StaticResource Link}" Content="Larp folder"/>
-            <Button x:Name="SettingsLink" Style="{StaticResource Link}" Content="Settings"/>
-            <Button x:Name="LogLink" Style="{StaticResource Link}" Content="Log"/>
-            <Button x:Name="GitHubLink" Style="{StaticResource Link}" Content="GitHub"/>
+            <Button x:Name="GitHubLink" Style="{StaticResource Link}" Content="LarpCity GitHub" ToolTip="github.com/larpcity/larp"/>
+            <Button x:Name="LauncherGitHubLink" Style="{StaticResource Link}" Content="TalonLauncher GitHub" ToolTip="github.com/TalonEye/TalonLauncher"/>
           </WrapPanel>
           <TextBlock DockPanel.Dock="Bottom" x:Name="StatusText" Text="" FontSize="11.5" Foreground="#BBFFFFFF" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
           <ProgressBar DockPanel.Dock="Bottom" x:Name="Progress" Style="{StaticResource Bar}" Height="6" Minimum="0" Maximum="100" Value="0" Margin="0,12,0,0" Visibility="Hidden"/>
@@ -546,6 +544,7 @@ $xaml = [xml]@'
       <!-- ===== Settings page ===== -->
       <Grid x:Name="SettingsPage" Margin="0,38,0,0" Visibility="Collapsed" Background="#F40B0612">
         <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
           <RowDefinition Height="Auto"/>
           <RowDefinition Height="*"/>
           <RowDefinition Height="Auto"/>
@@ -560,7 +559,7 @@ $xaml = [xml]@'
             </TextBlock>
             <TextBlock x:Name="SettingsSub" Text="Every LarpCity option in one place" FontSize="11.5" Foreground="#88FFFFFF" Margin="2,-2,0,0"/>
           </StackPanel>
-          <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <StackPanel x:Name="PresetPanel" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
               <TextBlock Text="QUALITY PRESET" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,10,0"/>
               <TextBlock x:Name="PresetState" Text="CUSTOM" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="11" Foreground="#FFFF2E88" VerticalAlignment="Center" Margin="0,0,0,6"/>
@@ -585,8 +584,28 @@ $xaml = [xml]@'
           </StackPanel>
         </DockPanel>
 
+        <!-- launcher tools: usable before LarpCity is installed -->
+        <Border Grid.Row="1" Margin="28,14,28,0" CornerRadius="10" Background="#C00F0A19" BorderBrush="#33F4B942" BorderThickness="1" Padding="16,10">
+          <DockPanel>
+            <TextBlock Text="LAUNCHER" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+            <Button x:Name="ImportLink" Style="{StaticResource Ghost}" Content="IMPORT SAVES" Height="32" Margin="0,0,8,0" ToolTip="Copy saves (and optionally the shader cache) from an older Larp folder"/>
+            <Button x:Name="FolderLink" Style="{StaticResource Ghost}" Content="LARP FOLDER" Height="32" Margin="0,0,8,0" ToolTip="Open the Larp folder in Explorer"/>
+            <Button x:Name="LogLink" Style="{StaticResource Ghost}" Content="LOG" Height="32" Margin="0,0,8,0" ToolTip="Open the game's play log"/>
+            <Button x:Name="ShortcutLink" Style="{StaticResource Ghost}" Content="CREATE SHORTCUT" Height="32" Margin="0,0,12,0" ToolTip="Add TalonLauncher to the desktop or Start menu"/>
+            <TextBlock x:Name="ToolsStatus" Text="" FontSize="11.5" Foreground="#BBFFFFFF" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </DockPanel>
+        </Border>
+
+        <!-- shown in place of the settings until LarpCity is installed -->
+        <Border x:Name="SettingsEmpty" Grid.Row="2" Margin="28,14,28,0" CornerRadius="10" Background="#C00F0A19" BorderBrush="#33F4B942" BorderThickness="1" Visibility="Collapsed">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="LARPCITY IS NOT INSTALLED YET" FontFamily="Bahnschrift SemiBold, Segoe UI" FontSize="16" Foreground="#FFF4B942" HorizontalAlignment="Center"/>
+            <TextBlock Text="Its settings appear here once it is installed: go back and press INSTALL &amp; PLAY." FontSize="12.5" Foreground="#99FFFFFF" Margin="0,6,0,0" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+
         <!-- body: categories + rows -->
-        <Grid Grid.Row="1" Margin="28,14,28,0">
+        <Grid x:Name="SettingsBody" Grid.Row="2" Margin="28,14,28,0">
           <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
           <DockPanel Margin="0,0,16,0">
             <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
@@ -604,7 +623,7 @@ $xaml = [xml]@'
         </Grid>
 
         <!-- footer -->
-        <DockPanel Grid.Row="2" Margin="28,12,28,18">
+        <DockPanel Grid.Row="3" Margin="28,12,28,18">
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
             <Button x:Name="SettingsBack" Style="{StaticResource Ghost}" Content="BACK" Height="42" Width="110" Margin="0,0,12,0"/>
             <Button x:Name="SettingsSave" Style="{StaticResource Play}" Content="SAVE" FontSize="22" Height="42" Width="150"/>
@@ -720,7 +739,60 @@ $script:game = $null
 function Show-Message($text, $buttons = 'OK', $icon = 'Information') {
     [System.Windows.MessageBox]::Show($win, $text, 'TalonLauncher', $buttons, $icon)
 }
-function Set-Status($text) { $ui.StatusText.Text = $text }
+# Also shown in the settings page's launcher bar, where Import saves and Create shortcut now live.
+function Set-Status($text) { $ui.StatusText.Text = $text; $ui.ToolsStatus.Text = $text }
+
+# ========================================================================================= shortcuts
+# Desktop and Start menu shortcuts, offered once on first start, with TalonLauncher.ico as their icon. They open
+# TalonLauncher.exe when it is built, else the script through a hidden PowerShell (as TalonLauncher.cmd does).
+$shortcutFiles = @{
+    Desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'TalonLauncher.lnk'
+    Start   = Join-Path ([Environment]::GetFolderPath('Programs')) 'TalonLauncher.lnk'
+}
+function Set-Shortcut($path) {
+    $exe = Join-Path $root 'TalonLauncher.exe'
+    $sh  = New-Object -ComObject WScript.Shell
+    try {
+        $lnk = $sh.CreateShortcut($path)
+        if (Test-Path $exe) {
+            $lnk.TargetPath = $exe; $lnk.Arguments = ''; $lnk.WindowStyle = 1
+        } else {
+            $lnk.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+            $lnk.Arguments  = "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$(Join-Path $root 'TalonLauncher.ps1')`""
+            $lnk.WindowStyle = 7   # minimized, so no console shows before it hides
+        }
+        $lnk.WorkingDirectory = $root
+        $lnk.IconLocation = "$icoFile,0"
+        $lnk.Description = 'TalonLauncher for LarpCity'
+        $lnk.Save()
+    } finally { [void][Runtime.InteropServices.Marshal]::ReleaseComObject($sh) }
+}
+# Asked once on first start; -Force (the Create shortcut link) asks again.
+function Request-Shortcuts([switch]$Force) {
+    if ($cfg['shortcuts_asked'] -and -not $Force) { return }
+    $made = @(); $failed = @()
+    foreach ($place in @(@{ Key = 'Desktop'; Ask = 'Create a TalonLauncher shortcut on your desktop?' },
+                         @{ Key = 'Start';   Ask = 'Add TalonLauncher to your Start menu?' })) {
+        if ((Show-Message $place.Ask 'YesNo' 'Question') -ne 'Yes') { continue }
+        try { Set-Shortcut $shortcutFiles[$place.Key]; $made += @{ Desktop = 'desktop'; Start = 'Start menu' }[$place.Key] }
+        catch { $failed += "$($place.Key): $($_.Exception.Message)" }
+    }
+    $cfg['shortcuts_asked'] = '1'; Save-Config
+    if ($failed) { Show-Message ("Could not create a shortcut:`n" + ($failed -join "`n")) 'OK' 'Warning' | Out-Null }
+    elseif ($made) { Set-Status "Shortcut created: $($made -join ' and ')." }
+    elseif ($Force) { Set-Status 'No shortcut created.' }
+}
+# Shortcuts made earlier follow the launcher if its folder moved.
+function Update-Shortcuts {
+    $sh = New-Object -ComObject WScript.Shell
+    try {
+        foreach ($p in $shortcutFiles.Values) {
+            if (-not (Test-Path -LiteralPath $p)) { continue }
+            $lnk = $sh.CreateShortcut($p)
+            if ($lnk.WorkingDirectory -ne $root -and $lnk.Description -eq 'TalonLauncher for LarpCity') { Set-Shortcut $p }
+        }
+    } catch {} finally { [void][Runtime.InteropServices.Marshal]::ReleaseComObject($sh) }
+}
 
 function Update-View {
     $inst = Test-Installed
@@ -1514,14 +1586,24 @@ function Initialize-Nav {
     }
 }
 
+# The launcher tools at the top are always there; LarpCity's own settings only once it is installed.
 function Open-Settings {
-    if (-not (Test-Installed)) { Show-Message 'Install LarpCity first: press INSTALL & PLAY.' | Out-Null; return }
-    Import-AllSettings
-    Initialize-Nav
-    $ui.SettingsSub.Text = "$($script:allSettings.Count) LarpCity options in one place"
-    $ui.SearchBox.Text = ''
-    $ui.NavList.SelectedIndex = 0
-    Update-PresetState
+    $inst = Test-Installed
+    $vis = if ($inst) { 'Visible' } else { 'Collapsed' }
+    foreach ($k in 'SettingsBody', 'PresetPanel', 'SettingsSave', 'SettingsNote') { $ui[$k].Visibility = $vis }
+    $ui.SettingsEmpty.Visibility = if ($inst) { 'Collapsed' } else { 'Visible' }
+    $ui.ToolsStatus.Text = ''
+    if ($inst) {
+        Import-AllSettings
+        Initialize-Nav
+        $ui.SettingsSub.Text = "Launcher tools and $($script:allSettings.Count) LarpCity options in one place"
+        $ui.SearchBox.Text = ''
+        $ui.NavList.SelectedIndex = 0
+        Update-PresetState
+    } else {
+        $script:editVals = @{}; $script:savedVals = @{}
+        $ui.SettingsSub.Text = 'Launcher tools: LarpCity options appear once it is installed'
+    }
     [void](Update-Dirty)
     $ui.SettingsPage.Visibility = 'Visible'
     $ui.MainPanel.Visibility = 'Hidden'; $ui.Logo.Visibility = 'Hidden'
@@ -1883,7 +1965,6 @@ $ui.PlayBtn.Add_Click({ Invoke-Play })
 $ui.UpdateBtn.Add_Click({ Start-Install $null })
 $ui.ImportLink.Add_Click({ Invoke-Import })
 $ui.FolderLink.Add_Click({ if (Test-Path $larp) { Start-Process explorer.exe $larp } else { Start-Process explorer.exe $root } })
-$ui.SettingsLink.Add_Click({ Open-Settings })
 $ui.GearBtn.Add_Click({ if ($ui.SettingsPage.Visibility -eq 'Visible') { Close-Settings } else { Open-Settings } })
 $ui.SettingsBack.Add_Click({ Close-Settings })
 $ui.SettingsSave.Add_Click({ Save-Settings })
@@ -1900,6 +1981,8 @@ $ui.LogLink.Add_Click({
     if (Test-Path $f) { Start-Process notepad.exe $f } else { Show-Message 'No log yet: it is written when the game runs.' }
 })
 $ui.GitHubLink.Add_Click({ Start-Process "https://github.com/$Repo/releases" })
+$ui.LauncherGitHubLink.Add_Click({ Start-Process "https://github.com/$LauncherRepo" })
+$ui.ShortcutLink.Add_Click({ Request-Shortcuts -Force })
 $ui.RadioX.Add_Checked({ Set-Console 'series-x' })
 $ui.RadioS.Add_Checked({ Set-Console 'series-s' })
 $ui.IntroCheck.Add_Click({ $cfg['intro'] = if ($ui.IntroCheck.IsChecked) { '1' } else { '0' }; Save-Config })
@@ -1957,6 +2040,15 @@ $win.Add_Loaded({
     $timer.Start()
     Start-Check
 })
+# First start: offer desktop and Start menu shortcuts once the window is on screen.
+if (-not $RenderTo) {
+    $win.Add_ContentRendered({
+        if ($script:shortcutsDone) { return }
+        $script:shortcutsDone = $true
+        Update-Shortcuts
+        Request-Shortcuts
+    })
+}
 $win.Add_Closing({
     param($s, $e)
     if ($script:job -and -not $script:job.Quiet) {
